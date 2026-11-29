@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check tracked files for local home paths
+        run: bash scripts/check-local-paths.sh
+
       - name: Validate plugin manifest JSON
         run: |
           jq -e . .claude-plugin/plugin.json > /dev/null
