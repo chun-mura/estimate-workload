@@ -5,7 +5,9 @@ __pycache__/
 
 .superpowers/
 
-.aidd/
+# aidd run records (raw tool output with absolute paths); .aidd/ settings and decisions stay tracked
+/.aidd/autonomous-review/
+/.aidd/issue-implement/
 
 .worktrees/
 
