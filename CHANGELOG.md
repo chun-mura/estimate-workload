@@ -6,6 +6,19 @@
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-05
+
+### 削除
+
+- Codex 対応を削除した（`.codex/agents/`、`scripts/generate-codex-agents.py`、`scripts/install-codex-agents.sh`、そのテストと CI の段、README の節）。aidd を Claude Code 専用にしたのに合わせ、このプラグインも Claude Code だけを対象にする。
+- 完了した実装計画（`docs/superpowers/plans/`）と、`.gitignore` の対象なのに追跡されていた `.superpowers/sdd/` の作業報告を削除した。内容は git の履歴に残る。
+
+### 変更
+
+- README に、作業が終わったら `/estimate:record` で実績を記録する運用と、補正が効き始める件数を書いた。記録と較正の仕組みは変えていない。
+- 退役した stdd への案内（`/stdd:test-design`）を `/aidd:test-perspectives` の導出表に置き換えた。
+- プラグインバージョンを `0.15.0` に更新した。
+
 ## [0.14.0] - 2026-10-28
 
 ### 追加
