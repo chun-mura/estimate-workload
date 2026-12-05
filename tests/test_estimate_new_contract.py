@@ -27,7 +27,7 @@ class TestEstimateNewQaContract(unittest.TestCase):
         for required in ("ai_sensitivity", "docs", "0.60"):
             self.assertIn(required, previous)
         latest = changelog.split("## [0.15.0]", 1)[1].split("\n## ", 1)[0]
-        for required in ("docs/superpowers/plans", "/estimate:record", "0.15.0"):
+        for required in ("docs/superpowers/plans", "/estimate:record", "Codex"):
             self.assertIn(required, latest)
         previous = changelog.split("## [0.13.0]", 1)[1].split("\n## ", 1)[0]
         for required in ("actual_basis", "untracked_count", "record"):
