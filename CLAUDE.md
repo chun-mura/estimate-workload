@@ -13,14 +13,13 @@ reference-class calibration against project history. No hooks, no MCP server
 
 ```bash
 python3 -m pytest tests/        # run the full test suite
-python3 scripts/generate-codex-agents.py --check
 claude --plugin-dir .           # mount this plugin locally without the marketplace, for manual testing
 ```
 
 `.github/workflows/validate.yml` runs on push/PR to `main`: validates
-`.claude-plugin/plugin.json` and `marketplace.json` as JSON, checks
-`.codex/agents/*.toml` against `agents/*.md`, then runs the pytest suite.
-After editing `agents/*.md`, run `python3 scripts/generate-codex-agents.py`.
+`.claude-plugin/plugin.json` and `marketplace.json` as JSON, checks tracked
+files for local home paths (`scripts/check-local-paths.sh`), then runs the
+pytest suite.
 
 ## Architecture
 

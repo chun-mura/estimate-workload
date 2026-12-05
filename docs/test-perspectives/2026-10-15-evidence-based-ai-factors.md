@@ -53,5 +53,5 @@
 ## まとめ
 
 - must 観点はすべてカバー済み。`manual-verification` のレコードが履歴の書き込みと読み込みを通り抜けることは、`test_manual_verification_records_round_trip_through_history` で確かめている。
-- 具体的なテストケースへの導出は `/stdd:test-design` に委ねる。
+- 具体的なテストケースへの導出は `/aidd:test-perspectives` の導出表（BVA・ECP の印を付けた must 観点）で行う。
 - 負荷・性能テストはこの観点の対象外。必要なら別に計画する。

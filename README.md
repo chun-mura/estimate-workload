@@ -35,18 +35,6 @@
 claude --plugin-dir .
 ```
 
-### Codex CLI (custom agents)
-
-Codex のプラグイン導入だけではサブエージェント定義は届かない。Codex が読むのは `~/.codex/agents/` か、今のリポの `.codex/agents/` だけだからである。プラグインのディレクトリで次を実行する:
-
-```bash
-bash scripts/install-codex-agents.sh            # このマシンの全プロジェクト
-bash scripts/install-codex-agents.sh --project  # 今のリポだけ（チーム共有）
-bash scripts/install-codex-agents.sh --check    # 未導入・正本とのずれ
-```
-
-spawn 名は `estimate-spec-analyzer` / `estimate-code-analyzer`。`agents/*.md` を変えたら `python3 scripts/generate-codex-agents.py` を同じコミットで回す。
-
 ## 使い方
 
 ### 1. 見積もりを作成する
@@ -125,6 +113,12 @@ YYYY-MM-DD-a-ar-001-<work-name>.md
 
 実績を履歴へ書き戻し、キャリブレーションの要約（見積もりと実績のバイアス、カテゴリごとの比率）を表示します。
 
+#### 記録する運用
+
+見積もった作業が終わったら（例えば PR をマージしたら）、そのときに `/estimate:record` で実績を記録します。`run_id` はレポートの冒頭とフッターに載っています。
+
+較正は実績が数件たまってから効きます。似た実績はアンカーとして1件目から示されますが、見積もりの補正は同じカテゴリの完了タスクが5件以上になるまで行われません（それまでは `insufficient_data`）。記録しない限り、見積もりは補正されないままです。
+
 ## データとプライバシー
 
 プラグインはプロジェクトローカルの `.estimate/` 配下にデータを保存します。ほかの場所へデータは送信されません。
@@ -176,7 +170,7 @@ AI支援係数は、各カテゴリで AI支援あり・なしの完了実績が
 
 ## バージョニング
 
-`scripts/`・`skills/`・`agents/` のいずれかを変更したら、同じコミットまたは PR で次を更新してください。`agents/*.md` を変えたら `python3 scripts/generate-codex-agents.py` も回してください。
+`scripts/`・`skills/`・`agents/` のいずれかを変更したら、同じコミットまたは PR で次を更新してください。
 
 - `.claude-plugin/plugin.json` の `version`
 - `CHANGELOG.md`
